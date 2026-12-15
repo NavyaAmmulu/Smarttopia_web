@@ -1,0 +1,805 @@
+/* =====================================
+   ADMIN UNIVERSITIES PAGE
+===================================== */
+
+.admin-universities-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: #f5f7fb;
+    color: #1e293b;
+    font-family: inherit;
+}
+
+/* HEADER */
+
+.au-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.au-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.au-heading-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 16px;
+    background: #edf9fd;
+    color: #0789d1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.au-header h1 {
+    margin: 0 0 6px;
+    font-size: 27px;
+    font-weight: 750;
+    color: #073e64;
+}
+
+.au-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.au-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 17px;
+    border: 1px solid #dbe2ea;
+    border-radius: 10px;
+    background: white;
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.au-back-btn:hover {
+    background: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+/* STATISTICS */
+
+.au-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.au-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 21px;
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.au-stat-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.au-stat-icon.blue {
+    background: #e8efff;
+    color: #3865d9;
+}
+
+.au-stat-icon.green {
+    background: #e5f8ee;
+    color: #15945a;
+}
+
+.au-stat-icon.orange {
+    background: #fff2df;
+    color: #d97706;
+}
+
+.au-stat-icon.purple {
+    background: #f1eaff;
+    color: #0789d1;
+}
+
+.au-stat-card span {
+    display: block;
+    margin-bottom: 5px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.au-stat-card h2 {
+    margin: 0;
+    color: #073e64;
+    font-size: 26px;
+    font-weight: 750;
+}
+
+/* TOOLBAR */
+
+.au-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.au-toolbar h2 {
+    margin: 0 0 5px;
+    color: #073e64;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.au-toolbar p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.au-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.au-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 290px;
+    padding: 0 12px;
+    height: 43px;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    background: white;
+    color: #64748b;
+}
+
+.au-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #334155;
+    font-size: 13px;
+}
+
+.au-search input::placeholder {
+    color: #94a3b8;
+}
+
+.au-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.au-refresh-btn {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dce3ed;
+    border-radius: 10px;
+    background: white;
+    color: #475569;
+    cursor: pointer;
+}
+
+.au-refresh-btn:hover {
+    background: #f1f5f9;
+}
+
+.au-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* UNIVERSITY LIST */
+
+.au-university-section {
+    margin-bottom: 30px;
+}
+
+.au-university-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.au-university-card {
+    overflow: hidden;
+    background: white;
+    border: 1px solid #e5eaf1;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.au-university-card:hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+}
+
+.au-university-card.expanded {
+    border-color: #a5b4fc;
+}
+
+.au-university-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+}
+
+.au-university-info {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    min-width: 0;
+}
+
+.au-university-logo {
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid #e5eaf1;
+    background: #f8fafc;
+}
+
+.au-university-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 7px;
+}
+
+.au-logo-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.au-university-details {
+    min-width: 0;
+}
+
+.au-university-details h3 {
+    margin: 0 0 8px;
+    color: #073e64;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.au-university-details > p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.au-university-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.au-university-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.au-university-status.active {
+    background: #e6f8ee;
+    color: #15803d;
+}
+
+.au-university-status.inactive {
+    background: #feecec;
+    color: #dc2626;
+}
+
+.au-course-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.au-view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 11px 15px;
+    border: 1px solid #c7d2fe;
+    border-radius: 9px;
+    background: #eef2ff;
+    color: #3b50b5;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.au-view-btn:hover {
+    background: #e0e7ff;
+}
+
+/* COURSES SECTION */
+
+.au-courses-container {
+    padding: 22px;
+    border-top: 1px solid #e8edf4;
+    background: #fafbff;
+}
+
+.au-courses-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.au-courses-heading h4 {
+    margin: 0 0 5px;
+    color: #073e64;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.au-courses-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.au-courses-heading > span {
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #e8efff;
+    color: #3858bd;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.au-course-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.au-course-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    padding: 17px;
+    border: 1px solid #e5eaf1;
+    border-radius: 12px;
+    background: white;
+}
+
+.au-course-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #eef2ff;
+    color: #5265c7;
+}
+
+.au-course-details {
+    min-width: 0;
+    flex: 1;
+}
+
+.au-course-details h5 {
+    margin: 0 0 10px;
+    color: #1e293b;
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.au-course-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 13px;
+}
+
+.au-course-meta span {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.au-course-bottom {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.au-course-bottom strong {
+    margin-right: auto;
+    color: #073e64;
+    font-size: 14px;
+}
+
+.au-course-status,
+.au-publish-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.au-approved {
+    background: #e6f8ee;
+    color: #15803d;
+}
+
+.au-pending {
+    background: #fff4df;
+    color: #b7791f;
+}
+
+.au-rejected {
+    background: #feecec;
+    color: #dc2626;
+}
+
+.au-publish-status.published {
+    background: #e8efff;
+    color: #3858bd;
+}
+
+.au-publish-status.unpublished {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* LOADING / EMPTY / ERROR */
+
+.au-loading,
+.au-empty,
+.au-error,
+.au-no-courses {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 20px;
+    border: 1px solid #e5eaf1;
+    border-radius: 15px;
+    background: white;
+    text-align: center;
+}
+
+.au-loading {
+    color: #5265c7;
+}
+
+.au-loading p {
+    margin: 12px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.au-empty-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    border-radius: 18px;
+    background: #eef2ff;
+    color: #5265c7;
+}
+
+.au-empty h3 {
+    margin: 0 0 8px;
+    color: #073e64;
+    font-size: 18px;
+}
+
+.au-empty p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.au-error p {
+    margin: 0 0 15px;
+    color: #dc2626;
+    font-size: 14px;
+}
+
+.au-error button {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #0789d1;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.au-no-courses {
+    padding: 30px 15px;
+    color: #94a3b8;
+}
+
+.au-no-courses p {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* FOOTER */
+
+.au-footer {
+    padding: 20px 0 5px;
+    border-top: 1px solid #e5eaf1;
+    text-align: center;
+}
+
+.au-footer p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* ANIMATION */
+
+.au-spinning {
+    animation: auSpin 1s linear infinite;
+}
+
+@keyframes auSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+    .au-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .au-course-list {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .admin-universities-page {
+        padding: 18px 13px;
+    }
+
+    .au-header {
+        align-items: flex-start;
+    }
+
+    .au-header h1 {
+        font-size: 21px;
+    }
+
+    .au-heading-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .au-back-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .au-stats {
+        gap: 10px;
+    }
+
+    .au-stat-card {
+        padding: 14px 11px;
+        gap: 10px;
+    }
+
+    .au-stat-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .au-stat-card h2 {
+        font-size: 21px;
+    }
+
+    .au-stat-card span {
+        font-size: 11px;
+    }
+
+    .au-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .au-toolbar-actions {
+        width: 100%;
+    }
+
+    .au-search {
+        flex: 1;
+        width: auto;
+    }
+
+    .au-university-main {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .au-university-info {
+        width: 100%;
+    }
+
+    .au-university-logo {
+        width: 62px;
+        height: 62px;
+    }
+
+    .au-university-details h3 {
+        font-size: 15px;
+    }
+
+    .au-view-btn {
+        width: 100%;
+    }
+
+    .au-courses-container {
+        padding: 16px;
+    }
+
+    .au-course-card {
+        padding: 13px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .au-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .au-header {
+        flex-direction: column;
+    }
+
+    .au-course-bottom {
+        align-items: flex-start;
+    }
+
+}
+
+/* UNIVERSITY ACTION BUTTONS */
+
+.au-university-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.au-edit-btn,
+.au-toggle-btn {
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.au-edit-btn {
+    background: #eef2ff;
+    color: #066ba9;
+}
+
+.au-edit-btn:hover {
+    background: #e0e7ff;
+}
+
+.au-toggle-btn {
+    background: #fff1f2;
+    color: #e11d48;
+}
+
+.au-toggle-btn:hover {
+    background: #ffe4e6;
+}
+
+.au-university-actions .au-view-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+@media (max-width: 768px) {
+    .au-university-actions {
+        width: 100%;
+    }
+
+    .au-university-actions button {
+        flex: 1;
+        justify-content: center;
+    }
+}

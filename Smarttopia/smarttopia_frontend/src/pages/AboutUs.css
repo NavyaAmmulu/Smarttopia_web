@@ -1,0 +1,113 @@
+.aboutus {
+    font-family: 'Poppins', sans-serif;
+    color: #073e64;
+}
+
+.aboutus-hero {
+    background: linear-gradient(120deg, #edf9fd, #f5fcfe);
+    padding: 60px 24px;
+    text-align: center;
+}
+
+.aboutus-back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #0789d1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.aboutus-hero h1 {
+    font-size: 38px;
+    margin-bottom: 16px;
+}
+
+.aboutus-hero p {
+    max-width: 620px;
+    margin: 0 auto;
+    color: #475569;
+    line-height: 1.8;
+}
+
+.aboutus-section {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 50px 24px 0;
+}
+
+.aboutus-section h2 {
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.aboutus-section > p {
+    max-width: 720px;
+    color: #475569;
+    line-height: 1.8;
+}
+
+.aboutus-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.aboutus-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.aboutus-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.aboutus-card p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.aboutus-cta {
+    text-align: center;
+    padding: 60px 24px;
+}
+
+.aboutus-cta h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.aboutus-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.aboutus-btn {
+    background: #0789d1;
+    color: #fff;
+    border: 2px solid #0789d1;
+    padding: 12px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.aboutus-btn:hover {
+    background: #066ba9;
+    border-color: #066ba9;
+}
+
+.aboutus-btn-outline {
+    background: transparent;
+    color: #0789d1;
+}
+
+.aboutus-btn-outline:hover {
+    background: #edf9fd;
+    color: #066ba9;
+}

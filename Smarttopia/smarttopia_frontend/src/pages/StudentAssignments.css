@@ -1,0 +1,176 @@
+.student-assignments-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+.student-assignments-container h1 {
+    color: #1e293b;
+    margin: 25px 0;
+}
+
+.student-assignments-container > button {
+    padding: 10px 20px;
+    background: #0789d1;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.assignment-card {
+    background: white;
+    padding: 22px;
+    margin: 20px 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.assignment-card h2 {
+    color: #0789d1;
+    margin-bottom: 12px;
+}
+
+.assignment-card p {
+    color: #475569;
+    margin: 10px 0;
+}
+
+.assignment-error {
+    color: #dc2626;
+    background: #fee2e2;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.assignment-card textarea {
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    margin: 15px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.assignment-card button {
+    padding: 10px 20px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.assignment-card button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+.submission-status {
+    margin-top: 15px;
+    padding: 15px;
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    border-radius: 8px;
+}
+
+.submission-status h3 {
+    color: #15803d;
+    margin-bottom: 10px;
+}
+
+.submission-status p {
+    color: #166534;
+    margin: 8px 0;
+}
+
+/* ==========================================
+   STUDENT ASSIGNMENTS - GLOBAL DARK THEME
+   Only affects Student Assignments page
+========================================== */
+
+[data-student-theme="dark"] .student-assignments-container {
+    background: #0f172a;
+    color: #e2e8f0;
+
+    --assignment-bg: #0f172a;
+    --assignment-card: #1e293b;
+    --assignment-text: #f1f5f9;
+    --assignment-muted: #cbd5e1;
+    --assignment-border: #334155;
+}
+
+[data-student-theme="dark"] .student-assignments-container h1 {
+    color: var(--assignment-text);
+}
+
+[data-student-theme="dark"] .student-assignments-container > button {
+    background: #0a96df;
+    color: white;
+}
+
+[data-student-theme="dark"] .assignment-card {
+    background: var(--assignment-card);
+    border-color: var(--assignment-border);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+[data-student-theme="dark"] .assignment-card h2 {
+    color: #5bc2ef;
+}
+
+[data-student-theme="dark"] .assignment-card p {
+    color: var(--assignment-muted);
+}
+
+[data-student-theme="dark"] .assignment-card textarea {
+    background: #0f172a;
+    color: #f1f5f9;
+    border-color: #475569;
+}
+
+[data-student-theme="dark"] .assignment-card textarea::placeholder {
+    color: #94a3b8;
+}
+
+[data-student-theme="dark"] .assignment-card textarea:focus {
+    outline: 2px solid #0a96df;
+    border-color: #0a96df;
+}
+
+[data-student-theme="dark"] .assignment-card button {
+    background: #16a34a;
+    color: white;
+}
+
+[data-student-theme="dark"] .assignment-card button:disabled {
+    background: #64748b;
+}
+
+[data-student-theme="dark"] .submission-status {
+    background: #143525;
+    border-color: #166534;
+}
+
+[data-student-theme="dark"] .submission-status h3 {
+    color: #86efac;
+}
+
+[data-student-theme="dark"] .submission-status p {
+    color: #bbf7d0;
+}
+
+[data-student-theme="dark"] .assignment-error {
+    background: #451a1a;
+    color: #fca5a5;
+}
+
+/* Loading text */
+
+[data-student-theme="dark"] .student-assignments-loading {
+    color: #e2e8f0;
+}

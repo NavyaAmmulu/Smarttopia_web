@@ -1,0 +1,273 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --color-primary-50: #edf9fd;
+    --color-primary-100: #d8f2fb;
+    --color-primary-200: #b5e8f6;
+    --color-primary-300: #75c9ec;
+    --color-primary-400: #3bb7e6;
+    --color-primary-500: #0a96df;
+    --color-primary-600: #0789d1;
+    --color-primary-700: #066ba9;
+    --color-primary-800: #075b91;
+    --color-primary-900: #073e64;
+    --color-primary-950: #052d48;
+
+    --color-accent-50: #f5fcfe;
+    --color-accent-100: #edf9fd;
+    --color-accent-200: #d8f2fb;
+    --color-accent-300: #b5e8f6;
+    --color-accent-400: #75c9ec;
+    --color-accent-500: #3bb7e6;
+    --color-accent-600: #0a96df;
+    --color-accent-700: #0789d1;
+    --color-accent-800: #066ba9;
+    --color-accent-900: #075b91;
+
+    --color-blue-50: #edf9fd;
+    --color-blue-100: #d8f2fb;
+    --color-blue-200: #b5e8f6;
+    --color-blue-300: #75c9ec;
+    --color-blue-400: #3bb7e6;
+    --color-blue-500: #0a96df;
+    --color-blue-600: #0789d1;
+    --color-blue-700: #066ba9;
+    --color-blue-800: #075b91;
+    --color-blue-900: #073e64;
+    --color-blue-950: #052d48;
+
+    --color-indigo-50: #edf9fd;
+    --color-indigo-100: #d8f2fb;
+    --color-indigo-200: #b5e8f6;
+    --color-indigo-300: #75c9ec;
+    --color-indigo-400: #3bb7e6;
+    --color-indigo-500: #0a96df;
+    --color-indigo-600: #0789d1;
+    --color-indigo-700: #066ba9;
+    --color-indigo-800: #075b91;
+    --color-indigo-900: #073e64;
+    --color-indigo-950: #052d48;
+
+    --color-violet-50: #edf9fd;
+    --color-violet-100: #d8f2fb;
+    --color-violet-200: #b5e8f6;
+    --color-violet-300: #75c9ec;
+    --color-violet-400: #3bb7e6;
+    --color-violet-500: #0a96df;
+    --color-violet-600: #0789d1;
+    --color-violet-700: #066ba9;
+    --color-violet-800: #075b91;
+    --color-violet-900: #073e64;
+    --color-violet-950: #052d48;
+
+    --color-purple-50: #edf9fd;
+    --color-purple-100: #d8f2fb;
+    --color-purple-200: #b5e8f6;
+    --color-purple-300: #75c9ec;
+    --color-purple-400: #3bb7e6;
+    --color-purple-500: #0a96df;
+    --color-purple-600: #0789d1;
+    --color-purple-700: #066ba9;
+    --color-purple-800: #075b91;
+    --color-purple-900: #073e64;
+    --color-purple-950: #052d48;
+
+    --font-ai: 'Inter', system-ui, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+    --animate-fade-in: fadeIn 0.6s ease-out;
+    --animate-slide-up: slideUp 0.6s ease-out;
+    --animate-slide-down: slideDown 0.3s ease-out;
+    --animate-float: float 6s ease-in-out infinite;
+}
+
+:root {
+    --brand-primary: #0789d1;
+    --brand-primary-dark: #066ba9;
+    --brand-primary-deep: #075b91;
+    --brand-primary-light: #0a96df;
+    --brand-primary-pale: #edf9fd;
+    --brand-background: rgba(7, 137, 209, 0.08);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+
+
+html {
+    scroll-behavior: smooth;
+    background: var(--brand-background);
+}
+
+body {
+    font-family: 'Inter', 'Plus Jakarta Sans', 'Poppins', sans-serif;
+    color: #0f172a;
+    background: var(--brand-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    min-height: 100vh;
+    background: transparent;
+}
+
+#root > div,
+#root > main,
+#root > section {
+    background: transparent !important;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-slide-up {
+    animation: fadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .animate-fade-slide-up {
+        animation: none !important;
+    }
+}
+
+/* =========================================
+   SMARTTOPIA AI CHAT MARKDOWN
+========================================= */
+
+.chat-markdown > *:last-child {
+    margin-bottom: 0;
+}
+
+.chat-markdown h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 1.25rem 0 0.75rem;
+    color: inherit;
+}
+
+.chat-markdown h2 {
+    font-size: 1.25rem;
+    font-weight: 750;
+    margin: 1.1rem 0 0.6rem;
+    color: inherit;
+}
+
+.chat-markdown h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 1rem 0 0.5rem;
+    color: inherit;
+}
+
+.chat-markdown p {
+    margin-bottom: 0.8rem;
+    line-height: 1.8;
+}
+
+.chat-markdown ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    margin: 0.75rem 0;
+}
+
+.chat-markdown ol {
+    list-style: decimal;
+    padding-left: 1.5rem;
+    margin: 0.75rem 0;
+}
+
+.chat-markdown li {
+    padding-left: 0.25rem;
+    margin: 0.35rem 0;
+}
+
+.chat-markdown strong {
+    font-weight: 700;
+    color: #066ba9;
+}
+
+.dark .chat-markdown strong {
+    color: #c4b5fd;
+}
+
+.chat-markdown blockquote {
+    border-left: 3px solid #8b5cf6;
+    padding: 0.75rem 1rem;
+    margin: 1rem 0;
+    background: #f5fcfe;
+    border-radius: 0 0.75rem 0.75rem 0;
+}
+
+.dark .chat-markdown blockquote {
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.chat-markdown a {
+    color: #0789d1;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.chat-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+}
+
+.chat-markdown th,
+.chat-markdown td {
+    border: 1px solid #e5e7eb;
+    padding: 0.65rem;
+    text-align: left;
+}
+
+.dark .chat-markdown th,
+.dark .chat-markdown td {
+    border-color: #374151;
+}
+
+.chat-markdown th {
+    background: #f5fcfe;
+    font-weight: 700;
+}
+
+.dark .chat-markdown th {
+    background: #075b91;
+}

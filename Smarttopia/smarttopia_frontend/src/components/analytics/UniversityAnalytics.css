@@ -1,0 +1,530 @@
+/* =========================================
+   UNIVERSITY ANALYTICS MAIN SECTION
+========================================= */
+
+.super-university-section {
+    width: 100%;
+    margin-top: 30px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.04);
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.super-university-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.super-university-header h2 {
+    display: flex;
+    align-items: center;
+    color: #073e64;
+    font-size: 22px;
+    font-weight: 750;
+    margin: 0 0 9px;
+    letter-spacing: -0.4px;
+}
+
+.super-university-header p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.super-university-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: #eef2ff;
+    color: #066ba9;
+    border: 1px solid #e0e7ff;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   DATE FILTERS
+========================================= */
+
+.university-filter-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf1f7;
+    border-radius: 12px;
+}
+
+.university-filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.university-filter-btn {
+    padding: 10px 17px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.university-filter-btn:hover {
+    background: #eef2ff;
+    color: #066ba9;
+    border-color: #c7d2fe;
+}
+
+.university-filter-btn.active {
+    background: #066ba9;
+    color: #ffffff;
+    border-color: #066ba9;
+    box-shadow: 0 3px 9px rgba(6, 107, 169, 0.2);
+}
+
+.university-select-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.university-select-group select {
+    min-width: 115px;
+    padding: 10px 13px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 9px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.university-select-group select:focus {
+    border-color: #0789d1;
+}
+
+
+/* =========================================
+   SUMMARY CARDS GRID
+========================================= */
+
+.university-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.university-summary-card {
+    position: relative;
+    min-width: 0;
+    padding: 20px 17px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    overflow: hidden;
+}
+
+.university-summary-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 22px rgba(15, 23, 42, 0.07);
+}
+
+.university-summary-icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+    border-radius: 12px;
+}
+
+.university-summary-card span {
+    display: block;
+    margin-bottom: 9px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.university-summary-card strong {
+    display: block;
+    color: #073e64;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 9px;
+    overflow-wrap: anywhere;
+}
+
+.university-summary-card small {
+    display: block;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* TOTAL UNIVERSITIES */
+
+.university-summary-card.total {
+    background: linear-gradient(145deg, #ffffff, #f5f7ff);
+    border-top: 3px solid #066ba9;
+}
+
+.university-summary-card.total .university-summary-icon {
+    background: #e0e7ff;
+    color: #066ba9;
+}
+
+
+/* ACTIVE UNIVERSITIES */
+
+.university-summary-card.active {
+    background: linear-gradient(145deg, #ffffff, #f0fdf8);
+    border-top: 3px solid #0d9488;
+}
+
+.university-summary-card.active .university-summary-icon {
+    background: #ccfbf1;
+    color: #0d9488;
+}
+
+
+/* NEW REGISTRATIONS */
+
+.university-summary-card.registrations {
+    background: linear-gradient(145deg, #ffffff, #edf9fd);
+    border-top: 3px solid #0789d1;
+}
+
+.university-summary-card.registrations .university-summary-icon {
+    background: #d8f2fb;
+    color: #0789d1;
+}
+
+
+/* TOTAL COURSES */
+
+.university-summary-card.courses {
+    background: linear-gradient(145deg, #ffffff, #f5fcfe);
+    border-top: 3px solid #0789d1;
+}
+
+.university-summary-card.courses .university-summary-icon {
+    background: #edf9fd;
+    color: #0789d1;
+}
+
+
+/* PERIOD UPLOADS */
+
+.university-summary-card.uploads {
+    background: linear-gradient(145deg, #ffffff, #fff7ed);
+    border-top: 3px solid #ea580c;
+}
+
+.university-summary-card.uploads .university-summary-icon {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+
+/* =========================================
+   UNIVERSITY GROWTH CHART
+========================================= */
+
+.super-university-chart {
+    width: 100%;
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    box-sizing: border-box;
+}
+
+.super-university-chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.super-university-chart-heading h3 {
+    color: #073e64;
+    font-size: 17px;
+    font-weight: 750;
+    margin: 0 0 7px;
+}
+
+.super-university-chart-heading p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   LOADING / ERROR / EMPTY STATES
+========================================= */
+
+.super-university-loading,
+.super-university-error,
+.super-university-empty {
+    min-height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    box-sizing: border-box;
+}
+
+.super-university-loading {
+    color: #0789d1;
+    background: #f8faff;
+}
+
+.super-university-error {
+    color: #dc2626;
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+}
+
+.super-university-empty {
+    color: #94a3b8;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+}
+
+
+/* =========================================
+   RESPONSIVE - LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .university-summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .super-university-section {
+        padding: 20px;
+        margin-top: 22px;
+    }
+
+    .super-university-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .university-filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .university-filter-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .university-filter-btn {
+        width: 100%;
+    }
+
+    .university-select-group {
+        width: 100%;
+    }
+
+    .university-select-group select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .university-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .university-summary-card {
+        padding: 17px 14px;
+    }
+
+    .super-university-chart {
+        padding: 17px;
+    }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .super-university-section {
+        padding: 15px;
+        border-radius: 13px;
+    }
+
+    .super-university-header h2 {
+        font-size: 19px;
+    }
+
+    .super-university-header p {
+        font-size: 12px;
+    }
+
+    .university-filter-container {
+        padding: 11px;
+    }
+
+    .university-filter-btn {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
+
+    .university-summary-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .university-summary-card {
+        padding: 17px;
+    }
+
+    .university-summary-card strong {
+        font-size: 25px;
+    }
+
+    .university-summary-icon {
+        width: 39px;
+        height: 39px;
+        margin-bottom: 12px;
+    }
+
+    .super-university-chart {
+        padding: 13px;
+    }
+
+    .super-university-chart-heading h3 {
+        font-size: 15px;
+    }
+
+    .super-university-loading,
+    .super-university-error,
+    .super-university-empty {
+        min-height: 220px;
+        font-size: 12px;
+    }
+
+}
+
+/* UNIVERSITY AND COURSE DROPDOWNS */
+
+.university-extra-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.university-extra-filters select {
+    min-width: 190px;
+    padding: 11px 14px;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #263247;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.university-extra-filters select:focus {
+    border-color: #066ba9;
+    box-shadow: 0 0 0 3px rgba(6, 107, 169, 0.10);
+}
+
+.university-extra-filters select:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+/* UNIVERSITY AND COURSE DROPDOWNS */
+
+.university-extra-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.university-extra-filters select {
+    min-width: 190px;
+    padding: 11px 14px;
+    border: 1px solid #dbe1ea;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #263247;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.university-extra-filters select:focus {
+    border-color: #066ba9;
+    box-shadow: 0 0 0 3px rgba(6, 107, 169, 0.10);
+}
+
+.university-extra-filters select:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}

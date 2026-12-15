@@ -1,0 +1,124 @@
+.admin-management-page {
+    min-height: 100vh;
+    padding: 40px;
+    background: #f5f7fb;
+    font-family: 'Poppins', sans-serif;
+    color: #073e64;
+}
+
+.admin-management-header {
+    margin-bottom: 30px;
+}
+
+.admin-management-header button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: none;
+    background: #073e64;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+.admin-management-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.admin-management-header p {
+    color: #64748b;
+}
+
+.admin-management-count {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 280px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 35px;
+}
+
+.admin-management-count svg {
+    color: #0789d1;
+}
+
+.admin-management-count h3 {
+    color: #64748b;
+    font-size: 15px;
+}
+
+.admin-management-count h2 {
+    font-size: 28px;
+    margin-top: 5px;
+}
+
+.admin-management-table-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.admin-management-table-section h2 {
+    margin-bottom: 22px;
+    font-size: 21px;
+}
+
+.admin-management-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.admin-management-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.admin-management-table th {
+    background: #edf9fd;
+    color: #075b91;
+    padding: 15px;
+    font-size: 14px;
+}
+
+.admin-management-table td {
+    padding: 16px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.admin-management-table td svg {
+    vertical-align: middle;
+    margin-right: 8px;
+    color: #0789d1;
+}
+
+.admin-role-badge {
+    background: #d8f2fb;
+    color: #066ba9;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .admin-management-page {
+        padding: 20px;
+    }
+
+    .admin-management-count {
+        width: 100%;
+    }
+
+    .admin-management-table-section {
+        padding: 15px;
+    }
+}

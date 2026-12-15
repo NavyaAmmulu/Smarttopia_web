@@ -1,0 +1,272 @@
+/* REVENUE ANALYTICS SECTION */
+
+.super-revenue-section {
+    background: #ffffff;
+    border: 1px solid #e8eaf0;
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 28px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+
+/* HEADER */
+
+.super-revenue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.super-revenue-header h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #172033;
+    margin: 0 0 8px;
+}
+
+.super-revenue-header p {
+    font-size: 14px;
+    color: #7b8495;
+    margin: 0;
+}
+
+.super-revenue-badge {
+    background: #eef2ff;
+    color: #066ba9;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* FILTER CONTAINER */
+
+.revenue-filter-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.revenue-filter-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.revenue-filter-btn {
+    border: 1px solid #e2e5ec;
+    background: #ffffff;
+    color: #647084;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.revenue-filter-btn:hover {
+    border-color: #066ba9;
+    color: #066ba9;
+}
+
+.revenue-filter-btn.active {
+    background: #066ba9;
+    border-color: #066ba9;
+    color: #ffffff;
+}
+
+
+/* MONTH AND YEAR SELECTORS */
+
+.revenue-select-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.revenue-select-group select {
+    min-width: 125px;
+    padding: 10px 12px;
+    border: 1px solid #e2e5ec;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.revenue-select-group select:focus {
+    border-color: #066ba9;
+}
+
+
+/* SUMMARY CARDS */
+
+.super-revenue-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.super-revenue-summary-card {
+    background: #f8f9ff;
+    border: 1px solid #eaecf5;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.super-revenue-summary-card span {
+    display: block;
+    color: #778196;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.super-revenue-summary-card strong {
+    display: block;
+    color: #172033;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* REVENUE CHART */
+
+.super-revenue-chart {
+    background: #ffffff;
+    border: 1px solid #eaecf2;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 390px;
+}
+
+.super-revenue-chart-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172033;
+    margin-bottom: 20px;
+}
+
+
+/* LOADING / ERROR / EMPTY */
+
+.super-revenue-loading,
+.super-revenue-error,
+.super-revenue-empty {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 14px;
+    padding: 20px;
+}
+
+.super-revenue-loading {
+    color: #647084;
+}
+
+.super-revenue-error {
+    color: #dc2626;
+}
+
+.super-revenue-empty {
+    color: #8992a3;
+}
+
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .super-revenue-section {
+        padding: 18px;
+    }
+
+    .super-revenue-header {
+        align-items: flex-start;
+    }
+
+    .revenue-filter-container {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .revenue-filter-buttons {
+        width: 100%;
+    }
+
+    .revenue-filter-btn {
+        flex: 1;
+    }
+
+    .revenue-select-group {
+        width: 100%;
+    }
+
+    .revenue-select-group select {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .super-revenue-summary-card strong {
+        font-size: 21px;
+    }
+
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .super-revenue-section {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .super-revenue-header {
+        flex-direction: column;
+    }
+
+    .super-revenue-header h2 {
+        font-size: 19px;
+    }
+
+    .revenue-filter-buttons {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+    }
+
+    .revenue-filter-btn {
+        width: 100%;
+        padding: 9px 8px;
+    }
+
+    .super-revenue-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .super-revenue-summary-card {
+        padding: 16px;
+    }
+
+    .super-revenue-chart {
+        padding: 12px;
+        min-height: 350px;
+    }
+
+}

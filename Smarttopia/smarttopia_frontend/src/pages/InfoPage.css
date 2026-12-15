@@ -1,0 +1,24 @@
+.info-page {
+    max-width: 800px;
+    min-height: 60vh;
+    margin: 0 auto;
+    padding: 60px 24px;
+    font-family: 'Poppins', sans-serif;
+    color: #073e64;
+}
+
+.info-back {
+    color: #0789d1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.info-page h1 {
+    font-size: 34px;
+    margin: 20px 0;
+}
+
+.info-body p {
+    color: #475569;
+    line-height: 1.8;
+}

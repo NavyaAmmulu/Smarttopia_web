@@ -1,0 +1,88 @@
+.cp-page {
+    max-width: 800px;
+    min-height: 60vh;
+    margin: 0 auto;
+    padding: 60px 24px;
+    font-family: 'Poppins', sans-serif;
+    color: #073e64;
+}
+
+.cp-back {
+    color: #0789d1;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.cp-page h1 {
+    font-size: 34px;
+    margin: 20px 0 8px;
+}
+
+.cp-updated {
+    font-size: 13px;
+    color: #94a3b8;
+    margin-bottom: 12px;
+}
+
+.cp-intro {
+    font-size: 18px;
+    color: #475569;
+    line-height: 1.7;
+    margin: 8px 0 28px;
+}
+
+.cp-section {
+    margin-bottom: 26px;
+}
+
+.cp-section h2 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.cp-section p,
+.cp-section li {
+    color: #475569;
+    line-height: 1.8;
+}
+
+.cp-section ul {
+    padding-left: 22px;
+    margin: 0;
+}
+
+.cp-section li + li {
+    margin-top: 6px;
+}
+
+.cp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 34px;
+}
+
+.cp-btn {
+    background: #0789d1;
+    color: #fff;
+    border: 2px solid #0789d1;
+    padding: 12px 26px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.cp-btn:hover {
+    background: #066ba9;
+    border-color: #066ba9;
+}
+
+.cp-btn-outline {
+    background: transparent;
+    color: #0789d1;
+}
+
+.cp-btn-outline:hover {
+    background: #edf9fd;
+    color: #066ba9;
+}

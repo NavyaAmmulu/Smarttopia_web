@@ -1,0 +1,985 @@
+/* =================================
+   ADMIN LESSONS PAGE
+================================= */
+
+.admin-lessons-page {
+    min-height: 100vh;
+    padding: 35px 45px;
+    background: #f5f7fb;
+    color: #073e64;
+    font-family: inherit;
+}
+
+/* Header */
+
+.al-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.al-header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.al-heading-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #d8f2fb;
+    color: #0789d1;
+    border-radius: 15px;
+}
+
+.al-header h1 {
+    font-size: 27px;
+    font-weight: 750;
+    margin-bottom: 7px;
+}
+
+.al-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.al-back-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    background: white;
+    color: #334155;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.al-back-btn:hover {
+    background: #edf9fd;
+    color: #0789d1;
+}
+
+/* Course Selector */
+
+.al-course-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #075b91, #0789d1);
+    border-radius: 15px;
+    color: white;
+    box-shadow: 0 7px 20px rgba(7, 137, 209, 0.13);
+}
+
+.al-selector-info span {
+    display: block;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    color: #b5e8f6;
+    margin-bottom: 8px;
+}
+
+.al-selector-info h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.al-selector-info p {
+    font-size: 13px;
+    color: #d8f2fb;
+}
+
+.al-select-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 350px;
+    min-height: 48px;
+    padding: 0 15px;
+    background: white;
+    color: #0789d1;
+    border-radius: 9px;
+}
+
+.al-select-box select {
+    width: 100%;
+    height: 46px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #334155;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Statistics */
+
+.al-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 32px;
+}
+
+.al-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+}
+
+.al-stat-icon {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.al-stat-icon.blue {
+    background: #d8f2fb;
+    color: #0789d1;
+}
+
+.al-stat-icon.green {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.al-stat-icon.orange {
+    background: #ffedd5;
+    color: #ea580c;
+}
+
+.al-stat-icon.purple {
+    background: #ede9fe;
+    color: #0789d1;
+}
+
+.al-stat-card span {
+    display: block;
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.al-stat-card h2 {
+    font-size: 26px;
+    color: #073e64;
+    font-weight: 750;
+}
+
+/* Toolbar */
+
+.al-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.al-toolbar h2 {
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.al-toolbar p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.al-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.al-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 260px;
+    height: 44px;
+    padding: 0 13px;
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    color: #94a3b8;
+}
+
+.al-search:focus-within {
+    border-color: #0a96df;
+    box-shadow: 0 0 0 3px rgba(10, 150, 223, 0.08);
+}
+
+.al-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #334155;
+}
+
+.al-search input::placeholder {
+    color: #94a3b8;
+}
+
+.al-search button {
+    display: flex;
+    background: transparent;
+    border: none;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.al-refresh-btn {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    color: #475569;
+    cursor: pointer;
+}
+
+.al-refresh-btn:hover {
+    background: #edf9fd;
+    color: #0789d1;
+}
+
+.al-add-btn {
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 17px;
+    background: #0789d1;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.al-add-btn:hover {
+    background: #066ba9;
+}
+
+.al-add-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.al-refresh-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Form */
+
+.al-form-container {
+    background: white;
+    padding: 28px;
+    margin-bottom: 30px;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(15, 23, 42, 0.045);
+}
+
+.al-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.al-form-header > div > span {
+    color: #0789d1;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.al-form-header h2 {
+    margin-top: 8px;
+    font-size: 23px;
+    color: #073e64;
+}
+
+.al-form-header p {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.al-close-btn {
+    width: 37px;
+    height: 37px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    color: #64748b;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.al-close-btn:hover {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.al-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.al-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.al-full-width {
+    grid-column: 1 / -1;
+}
+
+.al-form-group label {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.al-form-group input,
+.al-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background: white;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    outline: none;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.al-form-group input {
+    height: 45px;
+}
+
+.al-form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.al-form-group input:focus,
+.al-form-group textarea:focus {
+    border-color: #0a96df;
+    box-shadow: 0 0 0 3px rgba(10, 150, 223, 0.08);
+}
+
+.al-form-group input::placeholder,
+.al-form-group textarea::placeholder {
+    color: #a0aec0;
+}
+
+/* Video Upload */
+
+.al-upload-box {
+    padding: 17px;
+    background: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 9px;
+}
+
+.al-upload-box input[type="file"] {
+    width: 100%;
+    height: auto;
+    padding: 5px;
+    border: none;
+    background: transparent;
+}
+
+.al-form-group small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.al-selected-video {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 11px;
+    background: #edf9fd;
+    color: #066ba9;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.al-selected-video span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.al-selected-video button {
+    display: flex;
+    background: transparent;
+    color: #dc2626;
+    border: none;
+    cursor: pointer;
+}
+
+/* Form Actions */
+
+.al-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.al-cancel-btn,
+.al-save-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.al-cancel-btn {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.al-cancel-btn:hover {
+    background: #e2e8f0;
+}
+
+.al-save-btn {
+    background: #0789d1;
+    color: white;
+}
+
+.al-save-btn:hover {
+    background: #066ba9;
+}
+
+.al-save-btn:disabled,
+.al-cancel-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Lesson List */
+
+.al-list-section {
+    padding: 25px;
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 15px;
+}
+
+.al-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.al-list-header h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.al-list-header p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.al-course-label {
+    max-width: 250px;
+    padding: 8px 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: #edf9fd;
+    color: #0789d1;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* Lesson Cards */
+
+.al-lessons-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.al-lesson-card {
+    display: flex;
+    align-items: center;
+    gap: 19px;
+    padding: 20px;
+    background: white;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    transition: 0.2s;
+}
+
+.al-lesson-card:hover {
+    border-color: #b5e8f6;
+    box-shadow: 0 5px 15px rgba(15, 23, 42, 0.04);
+}
+
+.al-lesson-number {
+    width: 47px;
+    height: 47px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #d8f2fb;
+    color: #0789d1;
+    border-radius: 13px;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.al-lesson-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.al-lesson-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.al-lesson-details h3 {
+    color: #073e64;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.al-lesson-details > p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.al-status {
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.al-status.published {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.al-status.unpublished {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+/* Lesson Meta */
+
+.al-lesson-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 17px;
+}
+
+.al-lesson-meta span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.al-lesson-meta svg {
+    color: #0789d1;
+}
+
+/* Lesson Actions */
+
+.al-lesson-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.al-lesson-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 11px;
+    border: none;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.al-lesson-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.al-publish-btn.publish {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.al-publish-btn.publish:hover {
+    background: #bbf7d0;
+}
+
+.al-publish-btn.unpublish {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.al-publish-btn.unpublish:hover {
+    background: #fed7aa;
+}
+
+.al-edit-btn {
+    background: #d8f2fb;
+    color: #066ba9;
+}
+
+.al-edit-btn:hover {
+    background: #b5e8f6;
+}
+
+.al-delete-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.al-delete-btn:hover {
+    background: #fecaca;
+}
+
+/* Loading */
+
+.al-loading {
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #0789d1;
+}
+
+.al-loading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* Empty State Icon Wrapper */
+
+.al-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #0789d1;
+}
+
+.al-empty h3 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: #073e64;
+    font-size: 18px;
+}
+
+.al-empty p {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.al-empty button {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 17px;
+    background: #0789d1;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Error */
+
+.al-error {
+    padding: 40px 20px;
+    text-align: center;
+    color: #dc2626;
+}
+
+.al-error button {
+    margin-top: 15px;
+    padding: 10px 18px;
+    background: #0789d1;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* Footer */
+
+.al-footer {
+    padding: 28px 10px 10px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Spinner */
+
+.al-spinning {
+    animation: al-spin 1s linear infinite;
+}
+
+@keyframes al-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+    .al-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .al-lesson-card {
+        flex-wrap: wrap;
+    }
+
+    .al-lesson-actions {
+        width: 100%;
+        padding-left: 66px;
+    }
+}
+
+@media (max-width: 850px) {
+    .admin-lessons-page {
+        padding: 25px;
+    }
+
+    .al-course-selector {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .al-select-box {
+        width: 100%;
+    }
+
+    .al-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .al-toolbar-actions {
+        width: 100%;
+    }
+
+    .al-search {
+        flex: 1;
+        width: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-lessons-page {
+        padding: 17px;
+    }
+
+    .al-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .al-header h1 {
+        font-size: 22px;
+    }
+
+    .al-back-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .al-stats {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .al-stat-card {
+        padding: 14px;
+        gap: 10px;
+    }
+
+    .al-stat-icon {
+        width: 39px;
+        height: 39px;
+    }
+
+    .al-stat-card h2 {
+        font-size: 21px;
+    }
+
+    .al-stat-card span {
+        font-size: 11px;
+    }
+
+    .al-toolbar-actions {
+        flex-wrap: wrap;
+    }
+
+    .al-search {
+        width: 100%;
+        flex-basis: 100%;
+    }
+
+    .al-add-btn {
+        flex: 1;
+    }
+
+    .al-form-container {
+        padding: 18px;
+    }
+
+    .al-form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .al-full-width {
+        grid-column: auto;
+    }
+
+    .al-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .al-form-actions button {
+        width: 100%;
+    }
+
+    .al-list-section {
+        padding: 15px;
+    }
+
+    .al-list-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .al-lesson-card {
+        align-items: flex-start;
+        padding: 15px;
+        gap: 13px;
+    }
+
+    .al-lesson-number {
+        width: 39px;
+        height: 39px;
+    }
+
+    .al-lesson-details {
+        width: calc(100% - 55px);
+    }
+
+    .al-lesson-actions {
+        padding-left: 0;
+        gap: 7px;
+    }
+
+    .al-lesson-actions button {
+        flex: 1;
+        padding: 10px 7px;
+    }
+
+    .al-lesson-meta {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 380px) {
+    .al-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .al-lesson-actions {
+        flex-direction: column;
+    }
+
+    .al-lesson-actions button {
+        width: 100%;
+    }
+}

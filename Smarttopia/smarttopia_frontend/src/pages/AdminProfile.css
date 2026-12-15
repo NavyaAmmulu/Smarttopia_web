@@ -1,0 +1,126 @@
+.admin-profile-page {
+    min-height: 100vh;
+    padding: 35px 7%;
+    background: #f5f7fb;
+    color: #073e64;
+    font-family: 'Poppins', sans-serif;
+}
+
+.admin-profile-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #0789d1;
+    text-decoration: none;
+    margin-bottom: 25px;
+}
+
+.admin-profile-page > h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.admin-profile-page > p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.admin-profile-card {
+    max-width: 650px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.admin-profile-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.admin-profile-heading svg {
+    color: #0789d1;
+}
+
+.admin-profile-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.admin-profile-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-profile-card label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.admin-profile-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.admin-profile-card input:focus {
+    border-color: #0789d1;
+}
+
+.admin-profile-input {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #cbd5e1;
+    padding: 0 12px;
+    border-radius: 7px;
+}
+
+.admin-profile-input svg {
+    color: #64748b;
+}
+
+.admin-profile-input input {
+    border: none;
+}
+
+.admin-profile-card button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px;
+    border: none;
+    border-radius: 7px;
+    background: #0789d1;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.admin-profile-success,
+.admin-profile-error {
+    max-width: 650px;
+    padding: 13px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+.admin-profile-success {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.admin-profile-error {
+    background: #fee2e2;
+    color: #991b1b;
+}
