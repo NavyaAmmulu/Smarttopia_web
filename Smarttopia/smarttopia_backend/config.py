@@ -153,7 +153,10 @@ class Config:
     SMTP_FROM_NAME = os.getenv("SMTP_FROM_NAME", "Smarttopia EduTech").strip()
     ADMIN_EMAIL = os.getenv("ADMIN_EMAIL", "").strip()
     SUPPORT_EMAIL = (
-        os.getenv("SUPPORT_EMAIL", "").strip() or ADMIN_EMAIL or SMTP_FROM_EMAIL
+    os.getenv("SUPPORT_EMAIL", "").strip()
+    or ADMIN_EMAIL
+    or SMTP_FROM_EMAIL
+    or GMAIL_SENDER_EMAIL
     )
     SMTP_TIMEOUT = _as_int("SMTP_TIMEOUT", 10)
     SMTP_MAX_RETRIES = _as_int("SMTP_MAX_RETRIES", 3)
