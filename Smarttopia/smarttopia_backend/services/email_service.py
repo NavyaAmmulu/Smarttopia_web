@@ -7,6 +7,10 @@ import ssl
 import time
 
 from flask import current_app
+import base64
+
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
 
 from services.email_templates import (
     build_account_created_email,
@@ -75,68 +79,6 @@ def _build_mime_message(
     msg.attach(MIMEText(html_body, "html", "utf-8"))
     return msg
 
-def _deliver_via_gmail_api(
-    msg: MIMEMultipart,
-    from_email: str,
-    to_email: str
-) -> None:
-    client_id = _get_config_value("GMAIL_CLIENT_ID", "")
-    client_secret = _get_config_value("GMAIL_CLIENT_SECRET", "")
-    refresh_token = _get_config_value("GMAIL_REFRESH_TOKEN", "")
-    sender_email = _get_config_value("GMAIL_SENDER_EMAIL", "")
-
-    if not all([client_id, client_secret, refresh_token, sender_email]):
-        raise RuntimeError("Gmail API configuration is incomplete.")
-
-    credentials = Credentials(
-        token=None,
-        refresh_token=refresh_token,
-        token_uri="https://oauth2.googleapis.com/token",
-        client_id=client_id,
-        client_secret=client_secret,
-        scopes=["https://www.googleapis.com/auth/gmail.send"],
-    )
-
-    service = build(
-        "gmail",
-        "v1",
-        credentials=credentials,
-        cache_discovery=False
-    )
-
-    raw_message = base64.urlsafe_b64encode(
-        msg.as_bytes()
-    ).decode("utf-8")
-
-    service.users().messages().send(
-        userId="me",
-        body={"raw": raw_message}
-    ).execute()
-    host = str(_get_config_value("SMTP_HOST", "")).strip()
-    port = int(_get_config_value("SMTP_PORT", 587) or 587)
-    use_tls = bool(_get_config_value("SMTP_USE_TLS", True))
-    use_ssl = bool(_get_config_value("SMTP_USE_SSL", False))
-    username = str(_get_config_value("SMTP_USERNAME", "") or "").strip()
-    password = str(_get_config_value("SMTP_PASSWORD", "") or "")
-    timeout = int(_get_config_value("SMTP_TIMEOUT", 10) or 10)
-
-    ssl_context = ssl.create_default_context()
-
-    if use_ssl:
-        with smtplib.SMTP_SSL(host, port, timeout=timeout, context=ssl_context) as server:
-            if username:
-                server.login(username, password)
-            server.sendmail(from_email, [to_email], msg.as_string())
-    else:
-        with smtplib.SMTP(host, port, timeout=timeout) as server:
-            server.ehlo()
-            if use_tls:
-                server.starttls(context=ssl_context)
-                server.ehlo()
-            if username:
-                server.login(username, password)
-            server.sendmail(from_email, [to_email], msg.as_string())
-
 
 def send_email(
     to_email: str,
@@ -147,36 +89,39 @@ def send_email(
     max_retries: int | None = None,
     fail_silently: bool = True,
 ) -> dict:
-    """
-    Validate, compose, and send an email over SMTP with retry handling.
-    Never exposes credentials in logs and handles failures gracefully.
-    """
-    if not is_smtp_configured():
-        error_msg = "SMTP is not configured or is disabled."
-        logger.warning("Email skipped: %s", error_msg)
-        if not fail_silently:
-            raise RuntimeError(error_msg)
-        return {"success": False, "attempts": 0, "error": error_msg}
+    """Send an email using Gmail API instead of SMTP."""
 
     normalized_to = normalize_email(to_email)
+
     if not is_valid_email(normalized_to):
         error_msg = "Invalid recipient email address."
-        logger.warning("Email skipped: %s", error_msg)
         if not fail_silently:
             raise ValueError(error_msg)
         return {"success": False, "attempts": 0, "error": error_msg}
 
+    client_id = _get_config_value("GMAIL_CLIENT_ID", "")
+    client_secret = _get_config_value("GMAIL_CLIENT_SECRET", "")
+    refresh_token = _get_config_value("GMAIL_REFRESH_TOKEN", "")
     from_email = normalize_email(
-        _get_config_value("SMTP_FROM_EMAIL") or _get_config_value("SMTP_USERNAME") or ""
+        _get_config_value("GMAIL_SENDER_EMAIL", "")
     )
-    from_name = str(_get_config_value("SMTP_FROM_NAME", "Smarttopia EduTech") or "Smarttopia EduTech")
-    retries = int(
-        max_retries
-        if max_retries is not None
-        else (_get_config_value("SMTP_MAX_RETRIES", 3) or 3)
+
+    if not all([client_id, client_secret, refresh_token, from_email]):
+        error_msg = "Gmail API configuration is incomplete."
+        logger.error(error_msg)
+        if not fail_silently:
+            raise RuntimeError(error_msg)
+        return {"success": False, "attempts": 0, "error": error_msg}
+
+    if not is_valid_email(from_email):
+        error_msg = "Invalid Gmail sender email address."
+        if not fail_silently:
+            raise ValueError(error_msg)
+        return {"success": False, "attempts": 0, "error": error_msg}
+
+    from_name = str(
+        _get_config_value("SMTP_FROM_NAME", "Smarttopia EduTech")
     )
-    retries = max(1, retries)
-    retry_delay = float(_get_config_value("SMTP_RETRY_DELAY", 1.0) or 1.0)
 
     msg = _build_mime_message(
         from_email=from_email,
@@ -188,74 +133,50 @@ def send_email(
         reply_to=reply_to,
     )
 
-    last_error = None
-    for attempt in range(1, retries + 1):
-        try:
-            _deliver_via_smtp(msg, from_email, normalized_to)
-            logger.info(
-                "Email delivered successfully | to=%s | subject=%s | attempt=%d/%d",
-                mask_email(normalized_to),
-                msg["Subject"],
-                attempt,
-                retries,
-            )
-            return {"success": True, "attempts": attempt, "error": None}
+    try:
+        credentials = Credentials(
+            token=None,
+            refresh_token=refresh_token,
+            token_uri="https://oauth2.googleapis.com/token",
+            client_id=client_id,
+            client_secret=client_secret,
+            scopes=["https://www.googleapis.com/auth/gmail.send"],
+        )
 
-        except (smtplib.SMTPAuthenticationError, smtplib.SMTPRecipientsRefused, smtplib.SMTPSenderRefused) as exc:
-            # Permanent configuration or recipient failures should not be retried
-            last_error = f"{type(exc).__name__}: {exc}"
-            logger.error(
-                "Permanent SMTP failure | to=%s | subject=%s | error=%s",
-                mask_email(normalized_to),
-                msg["Subject"],
-                last_error,
-            )
-            if not fail_silently:
-                raise
-            return {"success": False, "attempts": attempt, "error": last_error}
+        service = build(
+            "gmail",
+            "v1",
+            credentials=credentials,
+            cache_discovery=False,
+        )
 
-        except smtplib.SMTPResponseException as exc:
-            last_error = f"SMTP {exc.smtp_code}: {exc.smtp_error}"
-            is_transient = exc.smtp_code in _TRANSIENT_SMTP_CODES
-            logger.warning(
-                "SMTP response error | to=%s | attempt=%d/%d | transient=%s | error=%s",
-                mask_email(normalized_to),
-                attempt,
-                retries,
-                is_transient,
-                last_error,
-            )
-            if not is_transient or attempt >= retries:
-                if not fail_silently:
-                    raise
-                return {"success": False, "attempts": attempt, "error": last_error}
+        raw_message = base64.urlsafe_b64encode(
+            msg.as_bytes()
+        ).decode("utf-8")
 
-        except (
-            smtplib.SMTPServerDisconnected,
-            smtplib.SMTPConnectError,
-            smtplib.SMTPHeloError,
-            TimeoutError,
-            OSError,
-            smtplib.SMTPException,
-        ) as exc:
-            last_error = f"{type(exc).__name__}: {exc}"
-            logger.warning(
-                "Transient SMTP delivery error | to=%s | attempt=%d/%d | error=%s",
-                mask_email(normalized_to),
-                attempt,
-                retries,
-                last_error,
-            )
-            if attempt >= retries:
-                if not fail_silently:
-                    raise
-                return {"success": False, "attempts": attempt, "error": last_error}
+        service.users().messages().send(
+            userId="me",
+            body={"raw": raw_message},
+        ).execute()
 
-        sleep_for = min(retry_delay * (2 ** (attempt - 1)), 5.0)
-        if sleep_for > 0:
-            time.sleep(sleep_for)
+        logger.info(
+            "Email sent successfully through Gmail API | to=%s",
+            mask_email(normalized_to),
+        )
 
-    return {"success": False, "attempts": retries, "error": last_error}
+        return {"success": True, "attempts": 1, "error": None}
+
+    except Exception as exc:
+        error_msg = f"Gmail API delivery failed: {type(exc).__name__}"
+        logger.exception(
+            "Gmail API email delivery failed | to=%s",
+            mask_email(normalized_to),
+        )
+
+        if not fail_silently:
+            raise RuntimeError(error_msg) from exc
+
+        return {"success": False, "attempts": 1, "error": error_msg}
 
 
 def _app_urls():
