@@ -75,8 +75,43 @@ def _build_mime_message(
     msg.attach(MIMEText(html_body, "html", "utf-8"))
     return msg
 
+def _deliver_via_gmail_api(
+    msg: MIMEMultipart,
+    from_email: str,
+    to_email: str
+) -> None:
+    client_id = _get_config_value("GMAIL_CLIENT_ID", "")
+    client_secret = _get_config_value("GMAIL_CLIENT_SECRET", "")
+    refresh_token = _get_config_value("GMAIL_REFRESH_TOKEN", "")
+    sender_email = _get_config_value("GMAIL_SENDER_EMAIL", "")
 
-def _deliver_via_smtp(msg: MIMEMultipart, from_email: str, to_email: str) -> None:
+    if not all([client_id, client_secret, refresh_token, sender_email]):
+        raise RuntimeError("Gmail API configuration is incomplete.")
+
+    credentials = Credentials(
+        token=None,
+        refresh_token=refresh_token,
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=client_id,
+        client_secret=client_secret,
+        scopes=["https://www.googleapis.com/auth/gmail.send"],
+    )
+
+    service = build(
+        "gmail",
+        "v1",
+        credentials=credentials,
+        cache_discovery=False
+    )
+
+    raw_message = base64.urlsafe_b64encode(
+        msg.as_bytes()
+    ).decode("utf-8")
+
+    service.users().messages().send(
+        userId="me",
+        body={"raw": raw_message}
+    ).execute()
     host = str(_get_config_value("SMTP_HOST", "")).strip()
     port = int(_get_config_value("SMTP_PORT", 587) or 587)
     use_tls = bool(_get_config_value("SMTP_USE_TLS", True))
