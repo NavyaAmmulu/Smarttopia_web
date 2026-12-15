@@ -133,6 +133,12 @@ class Config:
     CHATBOT_MAX_TOKENS = _as_int("CHATBOT_MAX_TOKENS", 600)
     CHATBOT_TEMPERATURE = _as_float("CHATBOT_TEMPERATURE", 0.4)
 
+    # Gmail API Email Integration
+    GMAIL_CLIENT_ID = os.getenv("GMAIL_CLIENT_ID", "").strip()
+    GMAIL_CLIENT_SECRET = os.getenv("GMAIL_CLIENT_SECRET", "").strip()
+    GMAIL_REFRESH_TOKEN = os.getenv("GMAIL_REFRESH_TOKEN", "").strip()
+    GMAIL_SENDER_EMAIL = os.getenv("GMAIL_SENDER_EMAIL", "").strip()
+    
     # SMTP Email Integration
     SMTP_ENABLED = _as_bool("SMTP_ENABLED", True)
     SMTP_HOST = os.getenv("SMTP_HOST", "").strip()
