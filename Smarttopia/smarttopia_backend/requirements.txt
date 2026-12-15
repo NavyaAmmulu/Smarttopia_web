@@ -9,3 +9,6 @@ python-dotenv
 razorpay
 google-genai
 gunicorn
+google-api-python-client
+google-auth
+google-auth-oauthlib
