@@ -192,6 +192,10 @@ def create_app(config_overrides: dict | None = None) -> Flask:
         r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$"
     )
 
+    netlify_origin_regex = re.compile(
+    r"^https://([a-z0-9-]+--)?luxury-kitsune-efd311\.netlify\.app$"
+    )
+
     configured_origins = flask_app.config.get("CORS_ORIGINS", [])
 
     if isinstance(configured_origins, str):
@@ -200,8 +204,7 @@ def create_app(config_overrides: dict | None = None) -> Flask:
             for origin in configured_origins.split(",")
             if origin.strip()
         ]
-
-    cors_origins = [local_origin_regex]
+    cors_origins = [local_origin_regex, netlify_origin_regex]
 
     if configured_origins:
         if isinstance(configured_origins, (list, tuple)):
