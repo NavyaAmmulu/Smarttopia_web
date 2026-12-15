@@ -13,7 +13,14 @@ logging.basicConfig(
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
 
-
+CORS(
+    app,
+    resources={r"/api/*": {"origins": [
+        "https://luxury-kitsune-efd311.netlify.app",
+        "https://6b214a7c4d36ace3b8529d5e--luxury-kitsune-efd311.netlify.app"
+    ]}},
+    supports_credentials=True
+)
 def _sync_login_otps_columns():
     """Safely add missing columns to an existing login_otps table without dropping data."""
     from sqlalchemy import inspect, text
